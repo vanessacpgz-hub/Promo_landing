@@ -173,7 +173,6 @@
   <!-- VENTANA 2: PÁGINA APARTE DE TRATAMIENTOS CON FOTOS Y RANGOS DE PRECIO  -->
   <!-- ===================================================================== -->
   <div id="vista-tratamientos" class="hidden">
-    <!-- Cabecera de la ventana de tratamientos -->
     <section class="pt-12 pb-12 px-6 max-w-5xl mx-auto border-b border-hairlineLight">
       <button onclick="mostrarVista('inicio')" class="text-xs text-mutedLight hover:text-darkCanvas transition mb-6 inline-flex items-center gap-1.5">
         <span>←</span>
@@ -190,17 +189,28 @@
       </div>
     </section>
 
-    <!-- Listado visual de tratamientos con foto + precio estimado + botón a WhatsApp -->
     <section class="py-16 px-6 max-w-5xl mx-auto space-y-16">
       
       <!-- Tratamiento 1: Carillas dentales -->
       <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-hairlineLight">
         <div class="md:col-span-5">
-          <img 
-            src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=800&q=80" 
-            alt="Sonrisa estética y carillas" 
-            class="w-full aspect-[4/3] object-cover rounded-2xl"
-          />
+          <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-darkCanvas flex items-center justify-center p-6">
+            <img src="img/carillas.jpg" alt="Sonrisa estética con carillas dentales"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                 class="w-full h-full object-cover absolute inset-0" />
+            <div class="hidden text-center space-y-3">
+              <svg viewBox="0 0 220 130" class="w-48 h-28 mx-auto">
+                <path d="M25,45 Q110,18 195,45 Q185,95 110,102 Q35,95 25,45 Z" fill="#10223B" stroke="#334155" stroke-width="2"/>
+                <rect x="64" y="42" width="21" height="36" rx="6" fill="#F8FAFC"/>
+                <rect x="88" y="40" width="21" height="39" rx="6" fill="#FFFFFF"/>
+                <rect x="112" y="40" width="21" height="39" rx="6" fill="#FFFFFF"/>
+                <rect x="136" y="42" width="21" height="36" rx="6" fill="#F8FAFC"/>
+                <rect x="115" y="34" width="21" height="39" rx="6" fill="none" stroke="#60A5FA" stroke-width="2" stroke-dasharray="3 2"/>
+                <path d="M126,22 L126,31 M122,27 L126,31 L130,27" stroke="#60A5FA" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              </svg>
+              <p class="text-[11px] uppercase tracking-widest text-accentGlow">Carillas Estéticas · Lámina Frontal</p>
+            </div>
+          </div>
         </div>
         <div class="md:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -224,14 +234,26 @@
         </div>
       </article>
 
-      <!-- Tratamiento 2: Limpieza dental -->
+      <!-- Tratamiento 2: Limpieza dental ultrasónica -->
       <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-hairlineLight">
         <div class="md:col-span-5">
-          <img 
-            src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=800&q=80" 
-            alt="Limpieza dental profesional" 
-            class="w-full aspect-[4/3] object-cover rounded-2xl"
-          />
+          <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-darkCanvas flex items-center justify-center p-6">
+            <img src="img/limpieza.jpg" alt="Limpieza dental ultrasónica"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                 class="w-full h-full object-cover absolute inset-0" />
+            <div class="hidden text-center space-y-3">
+              <svg viewBox="0 0 220 130" class="w-48 h-28 mx-auto">
+                <path d="M88,36 C74,36 66,48 68,64 C70,80 76,102 85,102 C92,102 95,86 102,86 C109,86 112,102 119,102 C128,102 134,80 136,64 C138,48 130,36 116,36 C109,36 105,40 102,40 C99,40 95,36 88,36 Z"
+                      fill="#F8FAFC"/>
+                <path d="M168,24 L132,52" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="127" cy="55" r="5" fill="none" stroke="#60A5FA" stroke-width="1.5"/>
+                <circle cx="127" cy="55" r="10" fill="none" stroke="#60A5FA" stroke-width="1" stroke-dasharray="2 2"/>
+                <path d="M74,28 L74,36 M70,32 L78,32" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M144,74 L144,80 M141,77 L147,77" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <p class="text-[11px] uppercase tracking-widest text-accentGlow">Profilaxis & Ultrasonido Dental</p>
+            </div>
+          </div>
         </div>
         <div class="md:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -258,11 +280,23 @@
       <!-- Tratamiento 3: Ortodoncia y alineadores -->
       <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-hairlineLight">
         <div class="md:col-span-5">
-          <img 
-            src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80" 
-            alt="Alineadores transparentes y ortodoncia" 
-            class="w-full aspect-[4/3] object-cover rounded-2xl"
-          />
+          <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-darkCanvas flex items-center justify-center p-6">
+            <img src="img/alineadores.jpg" alt="Alineadores transparentes y ortodoncia"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                 class="w-full h-full object-cover absolute inset-0" />
+            <div class="hidden text-center space-y-3">
+              <svg viewBox="0 0 220 130" class="w-48 h-28 mx-auto">
+                <rect x="52" y="54" width="22" height="32" rx="5" fill="#E2E8F0"/>
+                <rect x="78" y="52" width="22" height="35" rx="5" fill="#F8FAFC"/>
+                <rect x="104" y="52" width="22" height="35" rx="5" fill="#F8FAFC"/>
+                <rect x="130" y="54" width="22" height="32" rx="5" fill="#E2E8F0"/>
+                <path d="M46,44 Q103,32 158,44 L156,64 Q103,54 48,64 Z"
+                      fill="#60A5FA" fill-opacity="0.22" stroke="#60A5FA" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M103,20 L103,30 M99,26 L103,30 L107,26" stroke="#60A5FA" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              </svg>
+              <p class="text-[11px] uppercase tracking-widest text-accentGlow">Alineadores Transparentes & Ortodoncia</p>
+            </div>
+          </div>
         </div>
         <div class="md:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -289,11 +323,21 @@
       <!-- Tratamiento 4: Blanqueamiento dental -->
       <article class="grid md:grid-cols-12 gap-8 items-center">
         <div class="md:col-span-5">
-          <img 
-            src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80" 
-            alt="Blanqueamiento dental" 
-            class="w-full aspect-[4/3] object-cover rounded-2xl"
-          />
+          <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-darkCanvas flex items-center justify-center p-6">
+            <img src="img/blanqueamiento.jpg" alt="Guía de tonos para blanqueamiento dental"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                 class="w-full h-full object-cover absolute inset-0" />
+            <div class="hidden text-center space-y-3">
+              <svg viewBox="0 0 220 130" class="w-48 h-28 mx-auto">
+                <rect x="44" y="34" width="26" height="48" rx="7" fill="#E7DEC8"/>
+                <rect x="78" y="34" width="26" height="48" rx="7" fill="#F1ECE1"/>
+                <rect x="112" y="34" width="26" height="48" rx="7" fill="#F8FAFC"/>
+                <rect x="146" y="34" width="26" height="48" rx="7" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>
+                <path d="M52,96 L162,96 M156,91 L162,96 L156,101" stroke="#60A5FA" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              </svg>
+              <p class="text-[11px] uppercase tracking-widest text-accentGlow">Escala de Tonos · Blanqueamiento</p>
+            </div>
+          </div>
         </div>
         <div class="md:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -388,11 +432,10 @@
     }
 
     function mensajeWhatsApp(texto) {
-      const telefono = "524498945434";
+      const telefono = "524498945431";
       window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`, "_blank");
     }
 
-    // Permitir abrir directo si alguien entra con #tratamientos
     if (window.location.hash === "#tratamientos") {
       mostrarVista("tratamientos");
     }
