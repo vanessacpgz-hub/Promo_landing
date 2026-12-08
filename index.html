@@ -16,13 +16,14 @@
       theme: {
         extend: {
           colors: {
-            paper: '#FAF9F6',
-            mist: '#EEF3F5',
-            navy: '#16324F',
-            tealDent: '#1F7A73',
-            ink: '#1E242B',
-            muted: '#5C6670',
-            line: '#E3E7EA',
+            paper: '#F8FAFC',
+            ice: '#EBF1F6',
+            deepBlue: '#0B1F3A',
+            oceanDark: '#13315C',
+            steelBlue: '#1D4ED8',
+            ink: '#0F172A',
+            muted: '#526071',
+            line: '#DCE4EC',
           },
           fontFamily: {
             serif: ['"Newsreader"', 'serif'],
@@ -33,26 +34,26 @@
     }
   </script>
 </head>
-<body class="bg-paper text-ink font-sans antialiased selection:bg-tealDent selection:text-white">
+<body class="bg-paper text-ink font-sans antialiased selection:bg-oceanDark selection:text-white">
 
   <!-- HEADER SOLO CON LOGUITO Y NAVEGACIÓN SENCILLA -->
   <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-line">
     <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 text-navy">
+      <a href="#" class="flex items-center gap-2.5 text-deepBlue">
         <!-- Loguito dental limpio -->
-        <svg viewBox="0 0 24 24" class="w-6 h-6 text-tealDent fill-none stroke-current" stroke-width="1.8">
+        <svg viewBox="0 0 24 24" class="w-6 h-6 text-oceanDark fill-none stroke-current" stroke-width="1.8">
           <path d="M7 4.5c-2.2 0-4 1.9-4 4.4 0 2.7 1.5 4.8 2.4 7.5.7 2.1 1.1 3.1 2.2 3.1 1.1 0 1.4-2.2 2.4-2.2s1.3 2.2 2.4 2.2c1.1 0 1.5-1 2.2-3.1.9-2.7 2.4-4.8 2.4-7.5 0-2.5-1.8-4.4-4-4.4-1.4 0-2.5.7-3 1.4-.5-.7-1.6-1.4-3-1.4z" stroke-linejoin="round"/>
         </svg>
         <span class="font-serif text-xl font-medium tracking-tight">Valdivia Dental</span>
       </a>
 
       <nav class="hidden sm:flex items-center gap-7 text-sm text-muted">
-        <a href="#tratamientos" class="hover:text-ink transition">Tratamientos</a>
-        <a href="#nosotros" class="hover:text-ink transition">El consultorio</a>
-        <a href="#contacto" class="hover:text-ink transition">Ubicación</a>
+        <a href="#tratamientos" class="hover:text-deepBlue transition">Tratamientos</a>
+        <a href="#nosotros" class="hover:text-deepBlue transition">El consultorio</a>
+        <a href="#contacto" class="hover:text-deepBlue transition">Ubicación</a>
       </nav>
 
-      <a href="#contacto" class="text-sm font-medium text-navy hover:text-tealDent transition">
+      <a href="#contacto" class="text-sm font-medium text-deepBlue hover:text-oceanDark transition">
         Pedir cita →
       </a>
     </div>
@@ -62,7 +63,7 @@
   <section class="pt-14 pb-20 md:pt-20 md:pb-24 px-6 max-w-5xl mx-auto">
     <div class="grid md:grid-cols-12 gap-10 items-center">
       <div class="md:col-span-7 space-y-6">
-        <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.4rem] leading-[1.12] font-normal text-navy">
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.4rem] leading-[1.12] font-normal text-deepBlue">
           Odontología tranquila y honesta, sin prisas ni sorpresas.
         </h1>
 
@@ -72,17 +73,17 @@
 
         <div class="flex flex-wrap items-center gap-5 pt-1">
           <button onclick="mensajeWhatsApp('Hola, me gustaría pedir una cita en Valdivia Dental.')"
-                  class="py-3.5 px-6 rounded-full bg-tealDent text-white text-sm font-medium hover:bg-navy transition">
+                  class="py-3.5 px-6 rounded-full bg-deepBlue text-white text-sm font-medium hover:bg-oceanDark transition">
             Escribir por WhatsApp
           </button>
-          <a href="#tratamientos" class="text-sm text-muted underline underline-offset-4 hover:text-ink transition">
+          <a href="#tratamientos" class="text-sm text-muted underline underline-offset-4 hover:text-deepBlue transition">
             Ver tratamientos
           </a>
         </div>
       </div>
 
       <div class="md:col-span-5">
-        <div class="rounded-2xl overflow-hidden border border-line bg-mist aspect-[4/4.6]">
+        <div class="rounded-2xl overflow-hidden border border-line bg-ice aspect-[4/4.6]">
           <img 
             src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" 
             alt="Consulta dental" 
@@ -97,73 +98,73 @@
   <section id="tratamientos" class="py-16 px-6 border-t border-line bg-white">
     <div class="max-w-5xl mx-auto">
       <div class="mb-10">
-        <h2 class="font-serif text-3xl text-navy">Lo que hacemos cada día</h2>
+        <h2 class="font-serif text-3xl text-deepBlue">Lo que hacemos cada día</h2>
         <p class="text-sm text-muted mt-1">Tratamientos pensados para cuidar tu salud bucal a largo plazo.</p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl border border-line bg-paper/60 space-y-3">
-          <h3 class="font-medium text-base text-navy">Limpieza y salud de encías</h3>
+        <div class="p-6 rounded-2xl border border-line bg-paper/70 space-y-3">
+          <h3 class="font-medium text-base text-deepBlue">Limpieza y salud de encías</h3>
           <p class="text-sm text-muted leading-relaxed">
             Retiro de sarro con ultrasonido, pulido y revisión general para prevenir caries e inflamación.
           </p>
           <button onclick="mensajeWhatsApp('Hola, quiero consultar información sobre limpieza dental.')"
-                  class="pt-1 text-xs font-medium text-tealDent hover:underline">
+                  class="pt-1 text-xs font-medium text-oceanDark hover:text-deepBlue hover:underline">
             Consultar disponibilidad →
           </button>
         </div>
 
-        <div class="p-6 rounded-2xl border border-line bg-paper/60 space-y-3">
-          <h3 class="font-medium text-base text-navy">Resinas y estética dental</h3>
+        <div class="p-6 rounded-2xl border border-line bg-paper/70 space-y-3">
+          <h3 class="font-medium text-base text-deepBlue">Resinas y estética dental</h3>
           <p class="text-sm text-muted leading-relaxed">
             Arreglos del color del diente, bordes desgastados y blanqueamiento cuidado sin sensibilidad innecesaria.
           </p>
           <button onclick="mensajeWhatsApp('Hola, me interesa información sobre resinas o estética dental.')"
-                  class="pt-1 text-xs font-medium text-tealDent hover:underline">
+                  class="pt-1 text-xs font-medium text-oceanDark hover:text-deepBlue hover:underline">
             Consultar disponibilidad →
           </button>
         </div>
 
-        <div class="p-6 rounded-2xl border border-line bg-paper/60 space-y-3">
-          <h3 class="font-medium text-base text-navy">Ortodoncia y alineadores</h3>
+        <div class="p-6 rounded-2xl border border-line bg-paper/70 space-y-3">
+          <h3 class="font-medium text-base text-deepBlue">Ortodoncia y alineadores</h3>
           <p class="text-sm text-muted leading-relaxed">
             Valoración de mordida y alineación con brackets o alineadores transparentes según tu caso.
           </p>
           <button onclick="mensajeWhatsApp('Hola, me gustaría una valoración de ortodoncia.')"
-                  class="pt-1 text-xs font-medium text-tealDent hover:underline">
+                  class="pt-1 text-xs font-medium text-oceanDark hover:text-deepBlue hover:underline">
             Consultar disponibilidad →
           </button>
         </div>
 
-        <div class="p-6 rounded-2xl border border-line bg-paper/60 space-y-3">
-          <h3 class="font-medium text-base text-navy">Molestias y urgencias</h3>
+        <div class="p-6 rounded-2xl border border-line bg-paper/70 space-y-3">
+          <h3 class="font-medium text-base text-deepBlue">Molestias y urgencias</h3>
           <p class="text-sm text-muted leading-relaxed">
             Atención rápida cuando duele una muela, se fractura un diente o se cae una restauración.
           </p>
           <button onclick="mensajeWhatsApp('Hola, tengo una molestia dental y necesito revisar si hay espacio hoy.')"
-                  class="pt-1 text-xs font-medium text-tealDent hover:underline">
+                  class="pt-1 text-xs font-medium text-oceanDark hover:text-deepBlue hover:underline">
             Revisar espacio →
           </button>
         </div>
 
-        <div class="p-6 rounded-2xl border border-line bg-paper/60 space-y-3">
-          <h3 class="font-medium text-base text-navy">Odontopediatría</h3>
+        <div class="p-6 rounded-2xl border border-line bg-paper/70 space-y-3">
+          <h3 class="font-medium text-base text-deepBlue">Odontopediatría</h3>
           <p class="text-sm text-muted leading-relaxed">
             Primeras visitas y revisiones para niños con un trato paciente para que no le tomen miedo al dentista.
           </p>
           <button onclick="mensajeWhatsApp('Hola, busco consulta dental para un niño/a.')"
-                  class="pt-1 text-xs font-medium text-tealDent hover:underline">
+                  class="pt-1 text-xs font-medium text-oceanDark hover:text-deepBlue hover:underline">
             Consultar disponibilidad →
           </button>
         </div>
 
-        <div class="p-6 rounded-2xl border border-line bg-paper/60 space-y-3">
-          <h3 class="font-medium text-base text-navy">Guardas y bruxismo</h3>
+        <div class="p-6 rounded-2xl border border-line bg-paper/70 space-y-3">
+          <h3 class="font-medium text-base text-deepBlue">Guardas y bruxismo</h3>
           <p class="text-sm text-muted leading-relaxed">
             Guardas hechas a la medida para quienes aprietan o rechinan los dientes al dormir o en etapas de estrés.
           </p>
           <button onclick="mensajeWhatsApp('Hola, me gustaría cotizar una guarda para bruxismo.')"
-                  class="pt-1 text-xs font-medium text-tealDent hover:underline">
+                  class="pt-1 text-xs font-medium text-oceanDark hover:text-deepBlue hover:underline">
             Consultar disponibilidad →
           </button>
         </div>
@@ -182,7 +183,7 @@
         />
       </div>
       <div class="md:col-span-8 space-y-4">
-        <h2 class="font-serif text-3xl text-navy">Un espacio pensado para ir sin nervios</h2>
+        <h2 class="font-serif text-3xl text-deepBlue">Un espacio pensado para ir sin nervios</h2>
         <p class="text-sm text-muted leading-relaxed">
           Sabemos que a muchas personas les cuesta ir al dentista por malas experiencias pasadas o porque no les explican bien qué tienen. Aquí revisamos con calma, te mostramos qué vemos y armamos opciones reales sin presionarte a hacer nada que no necesites.
         </p>
@@ -197,30 +198,30 @@
   <section id="contacto" class="py-16 px-6 border-t border-line bg-white">
     <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
       <div class="space-y-4">
-        <h2 class="font-serif text-3xl text-navy">Visítanos o mándanos mensaje</h2>
+        <h2 class="font-serif text-3xl text-deepBlue">Visítanos o mándanos mensaje</h2>
         <p class="text-sm text-muted leading-relaxed">
           Av. Las Américas 418, Local 3<br/>
           Aguascalientes, Ags.
         </p>
         <p class="text-sm text-muted">
-          <strong class="text-ink font-medium">Horarios:</strong> Lunes a viernes de 9:30 a 19:30 hrs · Sábados de 9:30 a 14:00 hrs.
+          <strong class="text-deepBlue font-medium">Horarios:</strong> Lunes a viernes de 9:30 a 19:30 hrs · Sábados de 9:30 a 14:00 hrs.
         </p>
         <div class="pt-2 flex flex-wrap items-center gap-4">
           <button onclick="mensajeWhatsApp('Hola, me gustaría agendar una cita en Valdivia Dental.')"
-                  class="py-3 px-6 rounded-full bg-navy text-white text-sm font-medium hover:bg-tealDent transition">
+                  class="py-3 px-6 rounded-full bg-deepBlue text-white text-sm font-medium hover:bg-oceanDark transition">
             Mandar WhatsApp
           </button>
           <a href="https://maps.google.com/?q=Aguascalientes" target="_blank" rel="noopener"
-             class="text-sm text-muted underline underline-offset-4 hover:text-ink transition">
+             class="text-sm text-muted underline underline-offset-4 hover:text-deepBlue transition">
             Abrir mapa
           </a>
         </div>
       </div>
 
-      <div class="bg-paper p-6 rounded-2xl border border-line space-y-3 text-sm text-muted">
-        <p class="font-medium text-ink">Datos del consultorio y cédula</p>
+      <div class="bg-ice/70 p-6 rounded-2xl border border-line space-y-3 text-sm text-muted">
+        <p class="font-medium text-deepBlue">Datos del consultorio y cédula</p>
         <p>Dra. Valeria Valdivia · Cirujana Dentista</p>
-        <p>Cédula Profesional: <span class="text-ink">9482716</span> · Especialidad en Ortodoncia: <span class="text-ink">1120498</span></p>
+        <p>Cédula Profesional: <span class="text-ink font-medium">9482716</span> · Especialidad en Ortodoncia: <span class="text-ink font-medium">1120498</span></p>
         <p class="text-xs pt-1">Emitimos factura si la necesitas para tu declaración o seguro.</p>
       </div>
     </div>
