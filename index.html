@@ -39,166 +39,290 @@
 </head>
 <body class="bg-lightCanvas text-inkLight font-sans antialiased selection:bg-accentBlue selection:text-white">
 
-  <!-- HEADER LIMPIO -->
+  <!-- HEADER COMPARTIDO -->
   <header class="sticky top-0 z-30 bg-lightCanvas/90 backdrop-blur-md border-b border-hairlineLight">
     <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 text-darkCanvas">
+      <button onclick="mostrarVista('inicio')" class="flex items-center gap-2.5 text-darkCanvas text-left">
         <svg viewBox="0 0 24 24" class="w-6 h-6 text-darkCanvas fill-none stroke-current" stroke-width="1.8">
           <path d="M7 4.5c-2.2 0-4 1.9-4 4.4 0 2.7 1.5 4.8 2.4 7.5.7 2.1 1.1 3.1 2.2 3.1 1.1 0 1.4-2.2 2.4-2.2s1.3 2.2 2.4 2.2c1.1 0 1.5-1 2.2-3.1.9-2.7 2.4-4.8 2.4-7.5 0-2.5-1.8-4.4-4-4.4-1.4 0-2.5.7-3 1.4-.5-.7-1.6-1.4-3-1.4z" stroke-linejoin="round"/>
         </svg>
         <span class="font-serif text-xl font-medium tracking-tight">Valdivia Dental</span>
-      </a>
+      </button>
 
-      <nav class="hidden sm:flex items-center gap-7 text-sm text-mutedLight">
-        <a href="#tratamientos" class="hover:text-darkCanvas transition">Tratamientos</a>
-        <a href="#nosotros" class="hover:text-darkCanvas transition">El consultorio</a>
-        <a href="#contacto" class="hover:text-darkCanvas transition">Ubicación</a>
+      <nav class="flex items-center gap-6 text-sm text-mutedLight">
+        <button id="nav-inicio" onclick="mostrarVista('inicio')" class="text-darkCanvas font-medium hover:text-darkCanvas transition">
+          Inicio
+        </button>
+        <button id="nav-tratamientos" onclick="mostrarVista('tratamientos')" class="hover:text-darkCanvas transition">
+          Tratamientos y precios
+        </button>
+        <button onclick="irAContacto()" class="hidden sm:inline hover:text-darkCanvas transition">
+          Ubicación
+        </button>
       </nav>
 
-      <a href="#contacto" class="text-sm font-medium text-darkCanvas hover:text-accentBlue transition">
+      <button onclick="mensajeWhatsApp('Hola, me gustaría agendar una valoración en Valdivia Dental.')"
+              class="text-sm font-medium text-darkCanvas hover:text-accentBlue transition">
         Pedir cita →
-      </a>
+      </button>
     </div>
   </header>
 
-  <!-- 1. SECCIÓN CLARA: PORTADA -->
-  <section class="pt-14 pb-20 md:pt-20 md:pb-24 px-6 max-w-5xl mx-auto">
-    <div class="grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-7 space-y-6">
-        <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.4rem] leading-[1.12] font-normal text-darkCanvas">
-          Odontología tranquila y honesta, sin prisas ni sorpresas.
-        </h1>
+  <!-- ===================================================================== -->
+  <!-- VENTANA 1: PÁGINA PRINCIPAL (INICIO)                                  -->
+  <!-- ===================================================================== -->
+  <div id="vista-inicio">
+    <!-- 1. PORTADA CLARA -->
+    <section class="pt-14 pb-20 md:pt-20 md:pb-24 px-6 max-w-5xl mx-auto">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-7 space-y-6">
+          <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.4rem] leading-[1.12] font-normal text-darkCanvas">
+            Odontología tranquila y honesta, sin prisas ni sorpresas.
+          </h1>
 
-        <p class="text-base text-mutedLight leading-relaxed max-w-lg">
-          Atendemos limpiezas, estética dental, ortodoncia y molestias del día a día explicándote siempre qué conviene hacer y por qué.
-        </p>
+          <p class="text-base text-mutedLight leading-relaxed max-w-lg">
+            Atendemos limpiezas, carillas, ortodoncia y molestias del día a día explicándote siempre qué conviene hacer, cuánto dura y su costo aproximado.
+          </p>
 
-        <div class="flex flex-wrap items-center gap-5 pt-1">
-          <button onclick="mensajeWhatsApp('Hola, me gustaría pedir una cita en Valdivia Dental.')"
-                  class="py-3.5 px-6 rounded-full bg-darkCanvas text-inkDark text-sm font-medium hover:bg-accentBlue transition">
-            Escribir por WhatsApp
+          <div class="flex flex-wrap items-center gap-5 pt-1">
+            <button onclick="mensajeWhatsApp('Hola, me gustaría pedir una valoración en Valdivia Dental.')"
+                    class="py-3.5 px-6 rounded-full bg-darkCanvas text-inkDark text-sm font-medium hover:bg-accentBlue transition">
+              Escribir por WhatsApp
+            </button>
+            <button onclick="mostrarVista('tratamientos')"
+                    class="text-sm text-darkCanvas font-medium underline underline-offset-4 hover:text-accentBlue transition">
+              Ver tratamientos y rangos de precio →
+            </button>
+          </div>
+        </div>
+
+        <div class="md:col-span-5">
+          <div class="rounded-2xl overflow-hidden aspect-[4/4.6]">
+            <img 
+              src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" 
+              alt="Consulta dental" 
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECCIÓN OSCURA: ACCESO DIRECTO A ESPECIALIDADES -->
+    <section class="py-20 px-6 bg-darkCanvas text-inkDark">
+      <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div class="max-w-xl space-y-3">
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal">Tratamientos claros desde la primera visita</h2>
+          <p class="text-sm sm:text-base text-mutedDark leading-relaxed">
+            Preparamos una guía visual con nuestros principales procedimientos, tiempos estimados y rangos de inversión para que sepas qué esperar antes de venir.
+          </p>
+        </div>
+
+        <div>
+          <button onclick="mostrarVista('tratamientos')"
+                  class="py-3.5 px-7 rounded-full bg-white text-darkCanvas text-sm font-medium hover:bg-accentGlow transition whitespace-nowrap">
+            Explorar tratamientos →
           </button>
-          <a href="#tratamientos" class="text-sm text-mutedLight underline underline-offset-4 hover:text-darkCanvas transition">
-            Ver tratamientos
-          </a>
         </div>
       </div>
 
-      <div class="md:col-span-5">
-        <div class="rounded-2xl overflow-hidden aspect-[4/4.6]">
+      <!-- Vista previa rápida en 3 columnas limpias -->
+      <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-8 mt-14">
+        <div class="pt-5 border-t border-hairlineDark space-y-1.5">
+          <p class="text-xs text-accentGlow">Preventivo</p>
+          <h3 class="font-medium text-base text-white">Limpieza y salud de encías</h3>
+          <p class="text-xs text-mutedDark">Desde $850 – $1,300 MXN</p>
+        </div>
+        <div class="pt-5 border-t border-hairlineDark space-y-1.5">
+          <p class="text-xs text-accentGlow">Estética Dental</p>
+          <h3 class="font-medium text-base text-white">Carillas y diseño natural</h3>
+          <p class="text-xs text-mutedDark">Desde $2,800 – $6,500 MXN por pieza</p>
+        </div>
+        <div class="pt-5 border-t border-hairlineDark space-y-1.5">
+          <p class="text-xs text-accentGlow">Alineación</p>
+          <h3 class="font-medium text-base text-white">Ortodoncia y alineadores</h3>
+          <p class="text-xs text-mutedDark">Valoración inicial desde $600 MXN</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN CLARA: SOBRE EL CONSULTORIO -->
+    <section id="nosotros" class="py-20 px-6 bg-lightCanvas">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-5">
           <img 
-            src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" 
-            alt="Consulta dental" 
-            class="w-full h-full object-cover"
+            src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" 
+            alt="Equipo e instrumental dental" 
+            class="w-full aspect-[4/3] object-cover rounded-2xl"
           />
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. SECCIÓN OSCURA: TRATAMIENTOS (SIN CAJAS CERRADAS, SEPARADOS POR LÍNEAS SUTILES) -->
-  <section id="tratamientos" class="py-20 px-6 bg-darkCanvas text-inkDark">
-    <div class="max-w-5xl mx-auto">
-      <div class="max-w-xl mb-14 space-y-2">
-        <h2 class="font-serif text-3xl sm:text-4xl font-normal">Lo que hacemos cada día</h2>
-        <p class="text-sm text-mutedDark">
-          Tratamientos pensados para cuidar tu salud bucal a largo plazo, con diagnóstico claro antes de iniciar.
-        </p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
-        <div class="pt-5 border-t border-hairlineDark space-y-2.5">
-          <h3 class="font-medium text-base text-white">Limpieza y salud de encías</h3>
-          <p class="text-sm text-mutedDark leading-relaxed">
-            Retiro de sarro con ultrasonido, pulido y revisión general para prevenir caries e inflamación.
+        <div class="md:col-span-7 space-y-4">
+          <h2 class="font-serif text-3xl sm:text-4xl text-darkCanvas">Un espacio pensado para ir sin nervios</h2>
+          <p class="text-sm sm:text-base text-mutedLight leading-relaxed">
+            Sabemos que a muchas personas les cuesta ir al dentista por malas experiencias pasadas o porque no les explican bien qué tienen. Aquí revisamos con calma, te mostramos qué vemos y armamos opciones reales sin presionarte a hacer nada que no necesites.
           </p>
-          <button onclick="mensajeWhatsApp('Hola, quiero consultar información sobre limpieza dental.')"
-                  class="pt-1 text-xs font-medium text-accentGlow hover:underline">
-            Consultar disponibilidad →
-          </button>
-        </div>
-
-        <div class="pt-5 border-t border-hairlineDark space-y-2.5">
-          <h3 class="font-medium text-base text-white">Resinas y estética dental</h3>
-          <p class="text-sm text-mutedDark leading-relaxed">
-            Arreglos del color del diente, bordes desgastados y blanqueamiento cuidado sin sensibilidad innecesaria.
+          <p class="text-sm sm:text-base text-mutedLight leading-relaxed">
+            Trabajamos con cita previa para respetar tu horario y esterilizamos el instrumental bajo protocolos estrictos en cada paciente.
           </p>
-          <button onclick="mensajeWhatsApp('Hola, me interesa información sobre resinas o estética dental.')"
-                  class="pt-1 text-xs font-medium text-accentGlow hover:underline">
-            Consultar disponibilidad →
-          </button>
-        </div>
-
-        <div class="pt-5 border-t border-hairlineDark space-y-2.5">
-          <h3 class="font-medium text-base text-white">Ortodoncia y alineadores</h3>
-          <p class="text-sm text-mutedDark leading-relaxed">
-            Valoración de mordida y alineación con brackets o alineadores transparentes según tu caso.
-          </p>
-          <button onclick="mensajeWhatsApp('Hola, me gustaría una valoración de ortodoncia.')"
-                  class="pt-1 text-xs font-medium text-accentGlow hover:underline">
-            Consultar disponibilidad →
-          </button>
-        </div>
-
-        <div class="pt-5 border-t border-hairlineDark space-y-2.5">
-          <h3 class="font-medium text-base text-white">Molestias y urgencias</h3>
-          <p class="text-sm text-mutedDark leading-relaxed">
-            Atención rápida cuando duele una muela, se fractura un diente o se cae una restauración.
-          </p>
-          <button onclick="mensajeWhatsApp('Hola, tengo una molestia dental y necesito revisar si hay espacio hoy.')"
-                  class="pt-1 text-xs font-medium text-accentGlow hover:underline">
-            Revisar espacio →
-          </button>
-        </div>
-
-        <div class="pt-5 border-t border-hairlineDark space-y-2.5">
-          <h3 class="font-medium text-base text-white">Odontopediatría</h3>
-          <p class="text-sm text-mutedDark leading-relaxed">
-            Primeras visitas y revisiones para niños con un trato paciente para que no le tomen miedo al dentista.
-          </p>
-          <button onclick="mensajeWhatsApp('Hola, busco consulta dental para un niño/a.')"
-                  class="pt-1 text-xs font-medium text-accentGlow hover:underline">
-            Consultar disponibilidad →
-          </button>
-        </div>
-
-        <div class="pt-5 border-t border-hairlineDark space-y-2.5">
-          <h3 class="font-medium text-base text-white">Guardas y bruxismo</h3>
-          <p class="text-sm text-mutedDark leading-relaxed">
-            Guardas hechas a la medida para quienes aprietan o rechinan los dientes al dormir o en etapas de estrés.
-          </p>
-          <button onclick="mensajeWhatsApp('Hola, me gustaría cotizar una guarda para bruxismo.')"
-                  class="pt-1 text-xs font-medium text-accentGlow hover:underline">
-            Consultar disponibilidad →
-          </button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- 3. SECCIÓN CLARA: SOBRE EL CONSULTORIO -->
-  <section id="nosotros" class="py-20 px-6 bg-lightCanvas">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-5">
-        <img 
-          src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" 
-          alt="Equipo e instrumental dental" 
-          class="w-full aspect-[4/3] object-cover rounded-2xl"
-        />
-      </div>
-      <div class="md:col-span-7 space-y-4">
-        <h2 class="font-serif text-3xl sm:text-4xl text-darkCanvas">Un espacio pensado para ir sin nervios</h2>
+  <!-- ===================================================================== -->
+  <!-- VENTANA 2: PÁGINA APARTE DE TRATAMIENTOS CON FOTOS Y RANGOS DE PRECIO  -->
+  <!-- ===================================================================== -->
+  <div id="vista-tratamientos" class="hidden">
+    <!-- Cabecera de la ventana de tratamientos -->
+    <section class="pt-12 pb-12 px-6 max-w-5xl mx-auto border-b border-hairlineLight">
+      <button onclick="mostrarVista('inicio')" class="text-xs text-mutedLight hover:text-darkCanvas transition mb-6 inline-flex items-center gap-1.5">
+        <span>←</span>
+        <span>Volver al inicio</span>
+      </button>
+
+      <div class="max-w-2xl space-y-3">
+        <h1 class="font-serif text-4xl sm:text-5xl font-normal text-darkCanvas">
+          Tratamientos y rangos de inversión
+        </h1>
         <p class="text-sm sm:text-base text-mutedLight leading-relaxed">
-          Sabemos que a muchas personas les cuesta ir al dentista por malas experiencias pasadas o porque no les explican bien qué tienen. Aquí revisamos con calma, te mostramos qué vemos y armamos opciones reales sin presionarte a hacer nada que no necesites.
-        </p>
-        <p class="text-sm sm:text-base text-mutedLight leading-relaxed">
-          Trabajamos con cita previa para respetar tu horario y esterilizamos el instrumental bajo protocolos estrictos en cada paciente.
+          Cada sonrisa requiere una revisión previa para confirmar el plan exacto. Aquí puedes ver en qué consiste cada procedimiento y su rango aproximado antes de solicitar tu valoración.
         </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 4. SECCIÓN OSCURA: UBICACIÓN, CONTACTO Y CREDENCIALES AL FINAL -->
+    <!-- Listado visual de tratamientos con foto + precio estimado + botón a WhatsApp -->
+    <section class="py-16 px-6 max-w-5xl mx-auto space-y-16">
+      
+      <!-- Tratamiento 1: Carillas dentales -->
+      <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-hairlineLight">
+        <div class="md:col-span-5">
+          <img 
+            src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=800&q=80" 
+            alt="Sonrisa estética y carillas" 
+            class="w-full aspect-[4/3] object-cover rounded-2xl"
+          />
+        </div>
+        <div class="md:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif text-2xl sm:text-3xl text-darkCanvas">Carillas dentales (resina o porcelana)</h2>
+            <span class="text-sm font-medium text-darkCanvas bg-hairlineLight/70 px-3.5 py-1 rounded-full">
+              $2,800 – $6,500 MXN / pieza
+            </span>
+          </div>
+          <p class="text-sm text-mutedLight leading-relaxed">
+            Láminas ultrafinas diseñadas a la medida para mejorar forma, tamaño, espacios o tono de los dientes frontales manteniendo textura y translucidez naturales.
+          </p>
+          <p class="text-xs text-mutedLight">
+            • El costo final depende del material elegido (resina estratificada o porcelana) y del número de dientes a armonizar.
+          </p>
+          <div class="pt-1">
+            <button onclick="mensajeWhatsApp('Hola, me gustaría solicitar una valoración para carillas dentales.')"
+                    class="py-3 px-6 rounded-full bg-darkCanvas text-white text-xs sm:text-sm font-medium hover:bg-accentBlue transition">
+              Solicitar valoración para carillas →
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tratamiento 2: Limpieza dental -->
+      <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-hairlineLight">
+        <div class="md:col-span-5">
+          <img 
+            src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=800&q=80" 
+            alt="Limpieza dental profesional" 
+            class="w-full aspect-[4/3] object-cover rounded-2xl"
+          />
+        </div>
+        <div class="md:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif text-2xl sm:text-3xl text-darkCanvas">Limpieza ultrasónica y profilaxis</h2>
+            <span class="text-sm font-medium text-darkCanvas bg-hairlineLight/70 px-3.5 py-1 rounded-full">
+              $850 – $1,300 MXN
+            </span>
+          </div>
+          <p class="text-sm text-mutedLight leading-relaxed">
+            Eliminación suave de sarro y manchas superficiales mediante ultrasonido, pulido dental y revisión clínica completa para prevenir caries e inflamación de encías.
+          </p>
+          <p class="text-xs text-mutedLight">
+            • Recomendada cada 6 meses. Duración aproximada: 40 minutos.
+          </p>
+          <div class="pt-1">
+            <button onclick="mensajeWhatsApp('Hola, me gustaría agendar una limpieza dental y revisión.')"
+                    class="py-3 px-6 rounded-full bg-darkCanvas text-white text-xs sm:text-sm font-medium hover:bg-accentBlue transition">
+              Agendar limpieza y revisión →
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tratamiento 3: Ortodoncia y alineadores -->
+      <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-hairlineLight">
+        <div class="md:col-span-5">
+          <img 
+            src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80" 
+            alt="Alineadores transparentes y ortodoncia" 
+            class="w-full aspect-[4/3] object-cover rounded-2xl"
+          />
+        </div>
+        <div class="md:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif text-2xl sm:text-3xl text-darkCanvas">Ortodoncia y alineadores</h2>
+            <span class="text-sm font-medium text-darkCanvas bg-hairlineLight/70 px-3.5 py-1 rounded-full">
+              Mensualidades desde $950 MXN
+            </span>
+          </div>
+          <p class="text-sm text-mutedLight leading-relaxed">
+            Corrección de mordida y alineación dental con brackets convencionales, estéticos o alineadores transparentes removibles según tus objetivos y estilo de vida.
+          </p>
+          <p class="text-xs text-mutedLight">
+            • Requiere estudio inicial (radiografías y escaneo/modelos) para definir tiempo total del tratamiento.
+          </p>
+          <div class="pt-1">
+            <button onclick="mensajeWhatsApp('Hola, quiero pedir una consulta de valoración para ortodoncia o alineadores.')"
+                    class="py-3 px-6 rounded-full bg-darkCanvas text-white text-xs sm:text-sm font-medium hover:bg-accentBlue transition">
+              Solicitar valoración de ortodoncia →
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tratamiento 4: Blanqueamiento dental -->
+      <article class="grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5">
+          <img 
+            src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80" 
+            alt="Blanqueamiento dental" 
+            class="w-full aspect-[4/3] object-cover rounded-2xl"
+          />
+        </div>
+        <div class="md:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif text-2xl sm:text-3xl text-darkCanvas">Blanqueamiento clínico</h2>
+            <span class="text-sm font-medium text-darkCanvas bg-hairlineLight/70 px-3.5 py-1 rounded-full">
+              $2,200 – $3,400 MXN
+            </span>
+          </div>
+          <p class="text-sm text-mutedLight leading-relaxed">
+            Aclara varios tonos el color natural de tus dientes con protocolos desensibilizantes que cuidan el esmalte y evitan molestias posteriores.
+          </p>
+          <p class="text-xs text-mutedLight">
+            • Se realiza previa valoración para confirmar que tus encías y dientes estén sanos antes de aplicar el gel.
+          </p>
+          <div class="pt-1">
+            <button onclick="mensajeWhatsApp('Hola, me interesa información y valoración para blanqueamiento dental.')"
+                    class="py-3 px-6 rounded-full bg-darkCanvas text-white text-xs sm:text-sm font-medium hover:bg-accentBlue transition">
+              Solicitar valoración de blanqueamiento →
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN OSCURA COMPARTIDA AL FINAL: UBICACIÓN Y CÉDULA PROFESIONAL     -->
+  <!-- ===================================================================== -->
   <section id="contacto" class="py-20 px-6 bg-darkCanvas text-inkDark border-t border-hairlineDark">
     <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-10 items-start">
       <div class="md:col-span-7 space-y-5">
@@ -211,8 +335,8 @@
           <strong class="text-white font-medium">Horarios:</strong> Lunes a viernes de 9:30 a 19:30 hrs · Sábados de 9:30 a 14:00 hrs.
         </p>
         <div class="pt-2 flex flex-wrap items-center gap-5">
-          <button onclick="mensajeWhatsApp('Hola, me gustaría agendar una cita en Valdivia Dental.')"
-                  class="py-3.5 px-6 rounded-full bg-white text-darkCanvas text-sm font-medium hover:bg-accentGlow hover:text-darkCanvas transition">
+          <button onclick="mensajeWhatsApp('Hola, me gustaría agendar una consulta de valoración en Valdivia Dental.')"
+                  class="py-3.5 px-6 rounded-full bg-white text-darkCanvas text-sm font-medium hover:bg-accentGlow transition">
             Mandar WhatsApp
           </button>
           <a href="https://maps.google.com/?q=Aguascalientes" target="_blank" rel="noopener"
@@ -236,9 +360,41 @@
   </footer>
 
   <script>
+    function mostrarVista(vista) {
+      const inicio = document.getElementById("vista-inicio");
+      const tratamientos = document.getElementById("vista-tratamientos");
+      const navInicio = document.getElementById("nav-inicio");
+      const navTrat = document.getElementById("nav-tratamientos");
+
+      if (vista === "tratamientos") {
+        inicio.classList.add("hidden");
+        tratamientos.classList.remove("hidden");
+        navTrat.classList.add("text-darkCanvas", "font-medium");
+        navInicio.classList.remove("text-darkCanvas", "font-medium");
+        window.location.hash = "tratamientos";
+      } else {
+        tratamientos.classList.add("hidden");
+        inicio.classList.remove("hidden");
+        navInicio.classList.add("text-darkCanvas", "font-medium");
+        navTrat.classList.remove("text-darkCanvas", "font-medium");
+        history.replaceState(null, "", window.location.pathname);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function irAContacto() {
+      document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
+    }
+
     function mensajeWhatsApp(texto) {
-      const telefono = "524498945431";
+      const telefono = "524498945434";
       window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`, "_blank");
+    }
+
+    // Permitir abrir directo si alguien entra con #tratamientos
+    if (window.location.hash === "#tratamientos") {
+      mostrarVista("tratamientos");
     }
   </script>
 </body>
