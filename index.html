@@ -16,6 +16,7 @@
       theme: {
         extend: {
           colors: {
+            beigeSoft: '#F3EFE6',
             lightCanvas: '#FAF9F6',
             darkCanvas: '#091526',
             darkElevated: '#10223B',
@@ -37,10 +38,10 @@
     }
   </script>
 </head>
-<body class="bg-lightCanvas text-inkLight font-sans antialiased selection:bg-accentBlue selection:text-white">
+<body class="bg-beigeSoft text-inkLight font-sans antialiased selection:bg-accentBlue selection:text-white">
 
   <!-- HEADER COMPARTIDO -->
-  <header class="sticky top-0 z-30 bg-lightCanvas/95 backdrop-blur-md">
+  <header class="sticky top-0 z-30 bg-beigeSoft/95 backdrop-blur-md">
     <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
       <button onclick="mostrarVista('inicio')" class="flex items-center gap-2.5 text-darkCanvas text-left">
         <svg viewBox="0 0 24 24" class="w-6 h-6 text-darkCanvas fill-none stroke-current" stroke-width="1.8">
@@ -77,16 +78,13 @@
   <div id="vista-inicio">
     <!-- 1. PORTADA CON FOTO DE FONDO EN TODO EL BLOQUE -->
     <section class="relative overflow-hidden bg-darkCanvas text-white">
-      <!-- Foto de fondo -->
       <img 
         src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1500&q=85" 
         alt="Consulta dental" 
         class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
       />
-      <!-- Degradado oscuro suave para asegurar contraste y legibilidad -->
       <div class="absolute inset-0 bg-gradient-to-r from-darkCanvas/95 via-darkCanvas/80 to-darkCanvas/45"></div>
 
-      <!-- Contenido encima de la foto -->
       <div class="relative z-10 max-w-5xl mx-auto px-6 py-24 md:py-32">
         <div class="max-w-xl space-y-6">
           <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.5rem] leading-[1.12] font-normal text-white">
@@ -102,54 +100,50 @@
                     class="py-3.5 px-6 rounded-full bg-white text-darkCanvas text-sm font-medium hover:bg-accentGlow transition">
               Escribir por WhatsApp
             </button>
-            <button onclick="mostrarVista('tratamientos')"
-                    class="text-sm text-white font-medium underline underline-offset-4 hover:text-accentGlow transition">
-              Ver tratamientos y rangos de precio →
-            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. SECCIÓN OSCURA: ACCESO DIRECTO A ESPECIALIDADES -->
-    <section class="py-20 px-6 bg-darkCanvas text-inkDark border-t border-hairlineDark">
+    <!-- 2. SECCIÓN BEIGECECITO: RESUMEN Y ACCESO A TRATAMIENTOS -->
+    <section class="py-20 px-6 bg-beigeSoft text-inkLight">
       <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div class="max-w-xl space-y-3">
-          <h2 class="font-serif text-3xl sm:text-4xl font-normal">Tratamientos claros desde la primera visita</h2>
-          <p class="text-sm sm:text-base text-mutedDark leading-relaxed">
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-darkCanvas">Tratamientos claros desde la primera visita</h2>
+          <p class="text-sm sm:text-base text-mutedLight leading-relaxed">
             Preparamos una guía visual con nuestros principales procedimientos, tiempos estimados y rangos de inversión para que sepas qué esperar antes de venir.
           </p>
         </div>
 
         <div>
           <button onclick="mostrarVista('tratamientos')"
-                  class="py-3.5 px-7 rounded-full bg-white text-darkCanvas text-sm font-medium hover:bg-accentGlow transition whitespace-nowrap">
+                  class="py-3.5 px-7 rounded-full bg-darkCanvas text-white text-sm font-medium hover:bg-accentBlue transition whitespace-nowrap">
             Explorar tratamientos →
           </button>
         </div>
       </div>
 
       <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-8 mt-14">
-        <div class="pt-5 border-t border-hairlineDark space-y-1.5">
-          <p class="text-xs text-accentGlow">Preventivo</p>
-          <h3 class="font-medium text-base text-white">Limpieza y salud de encías</h3>
-          <p class="text-xs text-mutedDark">Desde $850 – $1,300 MXN</p>
+        <div class="pt-5 border-t border-stone-300 space-y-1.5">
+          <p class="text-xs font-medium text-accentBlue">Preventivo</p>
+          <h3 class="font-medium text-base text-darkCanvas">Limpieza y salud de encías</h3>
+          <p class="text-xs text-mutedLight">Desde $850 – $1,300 MXN</p>
         </div>
-        <div class="pt-5 border-t border-hairlineDark space-y-1.5">
-          <p class="text-xs text-accentGlow">Estética Dental</p>
-          <h3 class="font-medium text-base text-white">Carillas y diseño natural</h3>
-          <p class="text-xs text-mutedDark">Desde $2,800 – $6,500 MXN por pieza</p>
+        <div class="pt-5 border-t border-stone-300 space-y-1.5">
+          <p class="text-xs font-medium text-accentBlue">Estética Dental</p>
+          <h3 class="font-medium text-base text-darkCanvas">Carillas y diseño natural</h3>
+          <p class="text-xs text-mutedLight">Desde $2,800 – $6,500 MXN por pieza</p>
         </div>
-        <div class="pt-5 border-t border-hairlineDark space-y-1.5">
-          <p class="text-xs text-accentGlow">Alineación</p>
-          <h3 class="font-medium text-base text-white">Ortodoncia y alineadores</h3>
-          <p class="text-xs text-mutedDark">Valoración inicial desde $600 MXN</p>
+        <div class="pt-5 border-t border-stone-300 space-y-1.5">
+          <p class="text-xs font-medium text-accentBlue">Alineación</p>
+          <h3 class="font-medium text-base text-darkCanvas">Ortodoncia y alineadores</h3>
+          <p class="text-xs text-mutedLight">Valoración inicial desde $600 MXN</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. SECCIÓN CLARA: SOBRE EL CONSULTORIO -->
-    <section id="nosotros" class="py-20 px-6 bg-lightCanvas">
+    <!-- 3. SECCIÓN AZUL OSCURO: SOBRE EL CONSULTORIO -->
+    <section id="nosotros" class="py-20 px-6 bg-darkCanvas text-inkDark">
       <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-10 items-center">
         <div class="md:col-span-5">
           <img 
@@ -159,11 +153,11 @@
           />
         </div>
         <div class="md:col-span-7 space-y-4">
-          <h2 class="font-serif text-3xl sm:text-4xl text-darkCanvas">Un espacio pensado para ir sin nervios</h2>
-          <p class="text-sm sm:text-base text-mutedLight leading-relaxed">
+          <h2 class="font-serif text-3xl sm:text-4xl text-white">Un espacio pensado para ir sin nervios</h2>
+          <p class="text-sm sm:text-base text-mutedDark leading-relaxed">
             Sabemos que a muchas personas les cuesta ir al dentista por malas experiencias pasadas o porque no les explican bien qué tienen. Aquí revisamos con calma, te mostramos qué vemos y armamos opciones reales sin presionarte a hacer nada que no necesites.
           </p>
-          <p class="text-sm sm:text-base text-mutedLight leading-relaxed">
+          <p class="text-sm sm:text-base text-mutedDark leading-relaxed">
             Trabajamos con cita previa para respetar tu horario y esterilizamos el instrumental bajo protocolos estrictos en cada paciente.
           </p>
         </div>
@@ -174,8 +168,8 @@
   <!-- ===================================================================== -->
   <!-- VENTANA 2: PÁGINA APARTE DE TRATAMIENTOS CON FOTOS Y RANGOS DE PRECIO  -->
   <!-- ===================================================================== -->
-  <div id="vista-tratamientos" class="hidden">
-    <section class="pt-12 pb-12 px-6 max-w-5xl mx-auto border-b border-hairlineLight">
+  <div id="vista-tratamientos" class="hidden bg-beigeSoft">
+    <section class="pt-12 pb-12 px-6 max-w-5xl mx-auto border-b border-stone-300">
       <button onclick="mostrarVista('inicio')" class="text-xs text-mutedLight hover:text-darkCanvas transition mb-6 inline-flex items-center gap-1.5">
         <span>←</span>
         <span>Volver al inicio</span>
@@ -194,7 +188,7 @@
     <section class="py-16 px-6 max-w-5xl mx-auto space-y-16">
       
       <!-- Tratamiento 1: Carillas dentales -->
-      <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-hairlineLight">
+      <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-stone-300">
         <div class="md:col-span-5">
           <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-darkCanvas flex items-center justify-center p-6">
             <img src="img/carillas.jpg" alt="Sonrisa estética con carillas dentales"
@@ -217,7 +211,7 @@
         <div class="md:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-serif text-2xl sm:text-3xl text-darkCanvas">Carillas dentales (resina o porcelana)</h2>
-            <span class="text-sm font-medium text-darkCanvas bg-hairlineLight/70 px-3.5 py-1 rounded-full">
+            <span class="text-sm font-medium text-darkCanvas bg-white/80 px-3.5 py-1 rounded-full border border-stone-200">
               $2,800 – $6,500 MXN / pieza
             </span>
           </div>
@@ -237,7 +231,7 @@
       </article>
 
       <!-- Tratamiento 2: Limpieza dental ultrasónica -->
-      <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-hairlineLight">
+      <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-stone-300">
         <div class="md:col-span-5">
           <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-darkCanvas flex items-center justify-center p-6">
             <img src="img/limpieza.jpg" alt="Limpieza dental ultrasónica"
@@ -260,7 +254,7 @@
         <div class="md:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-serif text-2xl sm:text-3xl text-darkCanvas">Limpieza ultrasónica y profilaxis</h2>
-            <span class="text-sm font-medium text-darkCanvas bg-hairlineLight/70 px-3.5 py-1 rounded-full">
+            <span class="text-sm font-medium text-darkCanvas bg-white/80 px-3.5 py-1 rounded-full border border-stone-200">
               $850 – $1,300 MXN
             </span>
           </div>
@@ -280,7 +274,7 @@
       </article>
 
       <!-- Tratamiento 3: Ortodoncia y alineadores -->
-      <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-hairlineLight">
+      <article class="grid md:grid-cols-12 gap-8 items-center pb-14 border-b border-stone-300">
         <div class="md:col-span-5">
           <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-darkCanvas flex items-center justify-center p-6">
             <img src="img/alineadores.jpg" alt="Alineadores transparentes y ortodoncia"
@@ -303,7 +297,7 @@
         <div class="md:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-serif text-2xl sm:text-3xl text-darkCanvas">Ortodoncia y alineadores</h2>
-            <span class="text-sm font-medium text-darkCanvas bg-hairlineLight/70 px-3.5 py-1 rounded-full">
+            <span class="text-sm font-medium text-darkCanvas bg-white/80 px-3.5 py-1 rounded-full border border-stone-200">
               Mensualidades desde $950 MXN
             </span>
           </div>
@@ -344,7 +338,7 @@
         <div class="md:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-serif text-2xl sm:text-3xl text-darkCanvas">Blanqueamiento clínico</h2>
-            <span class="text-sm font-medium text-darkCanvas bg-hairlineLight/70 px-3.5 py-1 rounded-full">
+            <span class="text-sm font-medium text-darkCanvas bg-white/80 px-3.5 py-1 rounded-full border border-stone-200">
               $2,200 – $3,400 MXN
             </span>
           </div>
@@ -367,7 +361,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SECCIÓN OSCURA COMPARTIDA AL FINAL: UBICACIÓN Y CÉDULA PROFESIONAL     -->
+  <!-- SECCIÓN OSCURA AL FINAL: UBICACIÓN Y CÉDULA PROFESIONAL               -->
   <!-- ===================================================================== -->
   <section id="contacto" class="py-20 px-6 bg-darkCanvas text-inkDark border-t border-hairlineDark">
     <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-10 items-start">
