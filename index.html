@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Clínica Estética & Dental — Agenda tu Cita</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: '#FFFDFB',
+            blush: '#F7ECE8',
+            roseAccent: '#C97B72',
+            ink: '#1C1B1A',
+            subtle: '#66635E',
+          },
+          fontFamily: {
+            display: ['"Fraunces"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-ink font-sans antialiased selection:bg-roseAccent selection:text-white">
+
+  <!-- Banner Demo -->
+  <div class="bg-ink text-surface text-[11px] text-center py-2 px-4 tracking-widest uppercase">
+    Demo Landing Page · Nicho Clínica Estética & Dental
+  </div>
+
+  <!-- NAVBAR SIMPLE -->
+  <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md border-b border-blush">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-display text-2xl tracking-tight text-ink">
+        aura<span class="text-roseAccent">.</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-widest text-subtle">
+        <a href="#servicios" class="hover:text-ink transition">Servicios</a>
+        <a href="#proceso" class="hover:text-ink transition">Cómo funciona</a>
+        <a href="#testimonios" class="hover:text-ink transition">Opiniones</a>
+        <a href="#ubicacion" class="hover:text-ink transition">Ubicación</a>
+      </nav>
+
+      <button onclick="abrirWhatsApp('Hola, me gustaría agendar una valoración general.')"
+              class="py-2.5 px-5 rounded-full bg-ink text-surface text-xs font-medium hover:bg-roseAccent transition">
+        Agendar cita
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. HERO PRINCIPAL -->
+  <section class="py-14 md:py-20 px-6 max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+    <div class="space-y-6">
+      <span class="inline-block text-xs font-medium uppercase tracking-widest text-roseAccent bg-blush px-3.5 py-1.5 rounded-full">
+        Atención personalizada · Sin esperas eternas
+      </span>
+
+      <h1 class="font-display text-4xl md:text-6xl leading-[1.08] font-normal text-ink">
+        Tu mejor versión, con resultados <span class="italic text-roseAccent">naturales</span>.
+      </h1>
+
+      <p class="text-sm md:text-base text-subtle leading-relaxed max-w-md">
+        Cuidamos tu sonrisa y tu piel con tratamientos seguros, diagnósticos claros y presupuestos transparentes desde tu primera visita.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button onclick="abrirWhatsApp('¡Hola! Quiero agendar mi valoración inicial.')"
+                class="py-4 px-7 rounded-full bg-roseAccent text-white text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition shadow-sm">
+          Agendar por WhatsApp
+        </button>
+        <a href="#servicios"
+           class="py-4 px-7 rounded-full border border-ink/20 text-center text-xs font-medium uppercase tracking-wider hover:border-ink transition">
+          Ver tratamientos
+        </a>
+      </div>
+
+      <div class="pt-3 flex items-center gap-6 text-xs text-subtle border-t border-blush">
+        <div><strong class="text-ink text-sm block">+450</strong> Pacientes felices</div>
+        <div><strong class="text-ink text-sm block">4.9 ★</strong> Calificación local</div>
+        <div><strong class="text-ink text-sm block">Meses sin intereses</strong> Disponible</div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-blush shadow-md">
+        <img 
+          src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80" 
+          alt="Clínica estética y dental" 
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <!-- Tarjeta flotante de confianza -->
+      <div class="hidden sm:block absolute -bottom-5 -left-5 bg-white p-4 rounded-2xl shadow-lg border border-blush max-w-[220px]">
+        <p class="text-xs font-semibold text-ink">Primera valoración clara</p>
+        <p class="text-[11px] text-subtle mt-1">Revisamos tu caso paso a paso antes de iniciar cualquier tratamiento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SERVICIOS -->
+  <section id="servicios" class="py-20 px-6 bg-blush/50 border-y border-blush">
+    <div class="max-w-5xl mx-auto">
+      <div class="max-w-xl mb-12 space-y-2">
+        <p class="text-xs uppercase tracking-[0.25em] text-roseAccent font-medium">Tratamientos</p>
+        <h2 class="font-display text-3xl md:text-4xl font-normal">Lo que más buscan nuestros pacientes</h2>
+        <p class="text-sm text-subtle">Toca cualquier opción para cotizar directamente por WhatsApp.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Servicio 1 -->
+        <div class="bg-white p-7 rounded-3xl border border-blush flex flex-col justify-between space-y-6 shadow-sm">
+          <div class="space-y-2.5">
+            <span class="text-xs font-medium text-roseAccent uppercase tracking-wider">Estética Dental</span>
+            <h3 class="font-display text-2xl">Limpieza & Diseño de Sonrisa</h3>
+            <p class="text-xs text-subtle leading-relaxed">
+              Limpieza profunda ultrasónica, diagnóstico digital y armonización estética respetando la forma natural de tus dientes.
+            </p>
+          </div>
+          <button onclick="abrirWhatsApp('Hola, me gustaría cotizar Limpieza y Diseño de Sonrisa.')"
+                  class="w-full py-3 px-4 rounded-full bg-ink text-surface text-xs uppercase tracking-wider hover:bg-roseAccent transition">
+            Cotizar servicio →
+          </button>
+        </div>
+
+        <!-- Servicio 2 -->
+        <div class="bg-white p-7 rounded-3xl border border-blush flex flex-col justify-between space-y-6 shadow-sm">
+          <div class="space-y-2.5">
+            <span class="text-xs font-medium text-roseAccent uppercase tracking-wider">Cuidado Facial</span>
+            <h3 class="font-display text-2xl">Limpieza Facial & Luminosidad</h3>
+            <p class="text-xs text-subtle leading-relaxed">
+              Extracción suave, hidratación profunda y activos calmantes para devolverle frescura y uniformidad a tu piel.
+            </p>
+          </div>
+          <button onclick="abrirWhatsApp('Hola, me gustaría información sobre Limpieza Facial y Luminosidad.')"
+                  class="w-full py-3 px-4 rounded-full bg-ink text-surface text-xs uppercase tracking-wider hover:bg-roseAccent transition">
+            Cotizar servicio →
+          </button>
+        </div>
+
+        <!-- Servicio 3 -->
+        <div class="bg-white p-7 rounded-3xl border border-blush flex flex-col justify-between space-y-6 shadow-sm">
+          <div class="space-y-2.5">
+            <span class="text-xs font-medium text-roseAccent uppercase tracking-wider">Alineación</span>
+            <h3 class="font-display text-2xl">Ortodoncia & Alineadores</h3>
+            <p class="text-xs text-subtle leading-relaxed">
+              Planes adaptados a tu ritmo de vida con seguimiento puntual y opciones discretas.
+            </p>
+          </div>
+          <button onclick="abrirWhatsApp('Hola, quiero información sobre Ortodoncia y Alineadores.')"
+                  class="w-full py-3 px-4 rounded-full bg-ink text-surface text-xs uppercase tracking-wider hover:bg-roseAccent transition">
+            Cotizar servicio →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CÓMO FUNCIONA -->
+  <section id="proceso" class="py-20 px-6 max-w-5xl mx-auto">
+    <div class="text-center max-w-lg mx-auto mb-14 space-y-2">
+      <p class="text-xs uppercase tracking-[0.25em] text-roseAccent font-medium">Simple y sin vueltas</p>
+      <h2 class="font-display text-3xl md:text-4xl font-normal">Agendar tu cita toma 2 minutos</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 text-center">
+      <div class="space-y-2">
+        <span class="w-10 h-10 rounded-full bg-blush text-roseAccent font-display text-lg inline-flex items-center justify-center">1</span>
+        <h3 class="font-medium text-base">Escríbenos por WhatsApp</h3>
+        <p class="text-xs text-subtle leading-relaxed">Cuéntanos qué te gustaría mejorar o qué molestia tienes.</p>
+      </div>
+      <div class="space-y-2">
+        <span class="w-10 h-10 rounded-full bg-blush text-roseAccent font-display text-lg inline-flex items-center justify-center">2</span>
+        <h3 class="font-medium text-base">Elige día y horario</h3>
+        <p class="text-xs text-subtle leading-relaxed">Te confirmamos disponibilidad real sin quedarte esperando horas.</p>
+      </div>
+      <div class="space-y-2">
+        <span class="w-10 h-10 rounded-full bg-blush text-roseAccent font-display text-lg inline-flex items-center justify-center">3</span>
+        <h3 class="font-medium text-base">Recibe tu plan claro</h3>
+        <p class="text-xs text-subtle leading-relaxed">Te explicamos opciones, tiempos y costos con total honestidad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TESTIMONIOS -->
+  <section id="testimonios" class="py-16 px-6 bg-blush/40 border-y border-blush">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
+      <div class="bg-white p-7 rounded-3xl border border-blush space-y-3">
+        <p class="text-sm text-ink leading-relaxed">
+          “Me daba muchísimo miedo ir al dentista y aquí me trataron con una paciencia increíble. Desde el primer día me dijeron cuánto costaba todo.”
+        </p>
+        <p class="text-xs font-medium text-subtle">— Daniela R. · Limpieza y resina estética</p>
+      </div>
+      <div class="bg-white p-7 rounded-3xl border border-blush space-y-3">
+        <p class="text-sm text-ink leading-relaxed">
+          “La clínica está impecable, súper puntual y el trato es muy humano. Mi piel quedó súper fresca sin verse exagerada.”
+        </p>
+        <p class="text-xs font-medium text-subtle">— Valeria M. · Facial hidratante</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. UBICACIÓN Y CIERRE -->
+  <section id="ubicacion" class="py-20 px-6 max-w-4xl mx-auto text-center space-y-6">
+    <p class="text-xs uppercase tracking-[0.25em] text-roseAccent font-medium">Visítanos</p>
+    <h2 class="font-display text-3xl md:text-5xl font-normal">¿Listo para dar el primer paso?</h2>
+    <p class="text-sm text-subtle max-w-md mx-auto">
+      Blvd. Luis Donaldo Colosio · Lunes a Sábado de 9:00 a 19:00 hrs · Aguascalientes, Ags.
+    </p>
+
+    <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+      <button onclick="abrirWhatsApp('¡Hola! Quiero apartar una cita esta semana.')"
+              class="py-4 px-8 rounded-full bg-roseAccent text-white text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition">
+        Escribir por WhatsApp
+      </button>
+      <a href="https://maps.google.com/?q=Aguascalientes" target="_blank" rel="noopener"
+         class="py-4 px-8 rounded-full border border-ink/25 text-xs font-medium uppercase tracking-wider hover:border-ink transition">
+        Ver ubicación en mapa ↗
+      </a>
+    </div>
+  </section>
+
+  <footer class="py-8 px-6 text-center text-xs text-subtle border-t border-blush">
+    <p>Landing page demostrativa diseñada por <strong class="text-ink">Clic Creativo</strong></p>
+  </footer>
+
+  <script>
+    function abrirWhatsApp(mensaje) {
+      // Cambia este número por tu WhatsApp real de ventas/pruebas
+      const telefono = "524498945431";
+      window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    }
+  </script>
+</body>
+</html>
