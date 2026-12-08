@@ -3,240 +3,323 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura Clínica Estética & Dental — Agenda tu Cita</title>
+  <title>Dr. Alejandro Mendoza · Medicina Integral & Especialidades</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            surface: '#FFFDFB',
-            blush: '#F7ECE8',
-            roseAccent: '#C97B72',
-            ink: '#1C1B1A',
-            subtle: '#66635E',
+            clinicalBg: '#F4F8FB',
+            medicalBlue: '#0F4C81',
+            medicalTeal: '#0D9488',
+            slateDark: '#0F172A',
+            slateMuted: '#475569',
+            borderLight: '#E2E8F0',
           },
           fontFamily: {
-            display: ['"Fraunces"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
           }
         }
       }
     }
   </script>
 </head>
-<body class="bg-surface text-ink font-sans antialiased selection:bg-roseAccent selection:text-white">
+<body class="bg-white text-slateDark font-sans antialiased selection:bg-medicalTeal selection:text-white">
 
-  <!-- Banner Demo -->
-  <div class="bg-ink text-surface text-[11px] text-center py-2 px-4 tracking-widest uppercase">
-    Demo Landing Page · Nicho Clínica Estética & Dental
+  <!-- Barra superior informativa (Urgencias / Horario / Demo) -->
+  <div class="bg-medicalBlue text-white text-xs py-2 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-center">
+      <span>Atención previa cita · Lun a Sáb 9:00 – 20:00 hrs</span>
+      <span class="text-white/80">Demo Landing Page · Sector Salud y Consultorios</span>
+    </div>
   </div>
 
-  <!-- NAVBAR SIMPLE -->
-  <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md border-b border-blush">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-display text-2xl tracking-tight text-ink">
-        aura<span class="text-roseAccent">.</span>
+  <!-- NAVBAR CLÍNICA -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-borderLight">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <!-- Cruz médica minimalista -->
+        <span class="w-8 h-8 rounded-lg bg-medicalBlue text-white flex items-center justify-center font-heading font-bold text-lg">
+          +
+        </span>
+        <div>
+          <span class="font-heading font-bold text-base tracking-tight text-slateDark block leading-none">
+            Clínica Vitalis
+          </span>
+          <span class="text-[11px] text-slateMuted">Atención Médica Especializada</span>
+        </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-widest text-subtle">
-        <a href="#servicios" class="hover:text-ink transition">Servicios</a>
-        <a href="#proceso" class="hover:text-ink transition">Cómo funciona</a>
-        <a href="#testimonios" class="hover:text-ink transition">Opiniones</a>
-        <a href="#ubicacion" class="hover:text-ink transition">Ubicación</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slateMuted">
+        <a href="#especialidades" class="hover:text-medicalBlue transition">Servicios</a>
+        <a href="#especialista" class="hover:text-medicalBlue transition">Especialista</a>
+        <a href="#preguntas" class="hover:text-medicalBlue transition">Preguntas Frecuentes</a>
+        <a href="#ubicacion" class="hover:text-medicalBlue transition">Ubicación</a>
       </nav>
 
-      <button onclick="abrirWhatsApp('Hola, me gustaría agendar una valoración general.')"
-              class="py-2.5 px-5 rounded-full bg-ink text-surface text-xs font-medium hover:bg-roseAccent transition">
-        Agendar cita
+      <button onclick="agendarWhatsApp('Hola, me gustaría agendar una consulta médica.')"
+              class="py-2.5 px-5 rounded-lg bg-medicalTeal text-white text-xs sm:text-sm font-medium hover:bg-medicalBlue transition shadow-sm">
+        Agendar Consulta
       </button>
     </div>
   </header>
 
-  <!-- 1. HERO PRINCIPAL -->
-  <section class="py-14 md:py-20 px-6 max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-    <div class="space-y-6">
-      <span class="inline-block text-xs font-medium uppercase tracking-widest text-roseAccent bg-blush px-3.5 py-1.5 rounded-full">
-        Atención personalizada · Sin esperas eternas
-      </span>
+  <!-- 1. HERO MÉDICO -->
+  <section class="bg-gradient-to-b from-clinicalBg to-white py-14 md:py-20 px-6 border-b border-borderLight">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-white border border-borderLight px-3.5 py-1.5 rounded-full text-xs font-medium text-medicalBlue shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-medicalTeal"></span>
+          <span>Consultorio Certificado · Céd. Prof. 8492014</span>
+        </div>
 
-      <h1 class="font-display text-4xl md:text-6xl leading-[1.08] font-normal text-ink">
-        Tu mejor versión, con resultados <span class="italic text-roseAccent">naturales</span>.
-      </h1>
+        <h1 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-slateDark leading-[1.12]">
+          Diagnóstico preciso y atención médica humana sin largas esperas.
+        </h1>
 
-      <p class="text-sm md:text-base text-subtle leading-relaxed max-w-md">
-        Cuidamos tu sonrisa y tu piel con tratamientos seguros, diagnósticos claros y presupuestos transparentes desde tu primera visita.
-      </p>
+        <p class="text-base text-slateMuted leading-relaxed max-w-xl">
+          Brindamos valoración clínica integral, control preventivo y seguimiento personalizado con equipo moderno y explicación clara en cada consulta.
+        </p>
 
-      <div class="flex flex-col sm:flex-row gap-3 pt-2">
-        <button onclick="abrirWhatsApp('¡Hola! Quiero agendar mi valoración inicial.')"
-                class="py-4 px-7 rounded-full bg-roseAccent text-white text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition shadow-sm">
-          Agendar por WhatsApp
-        </button>
-        <a href="#servicios"
-           class="py-4 px-7 rounded-full border border-ink/20 text-center text-xs font-medium uppercase tracking-wider hover:border-ink transition">
-          Ver tratamientos
-        </a>
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button onclick="agendarWhatsApp('¡Hola! Quiero agendar una consulta de valoración.')"
+                  class="py-3.5 px-6 rounded-lg bg-medicalTeal text-white text-sm font-semibold hover:bg-medicalBlue transition shadow-sm flex items-center justify-center gap-2">
+            <span>Agendar por WhatsApp</span>
+            <span>→</span>
+          </button>
+          <a href="#especialidades"
+             class="py-3.5 px-6 rounded-lg bg-white border border-borderLight text-slateDark text-sm font-medium hover:border-medicalBlue transition text-center">
+            Ver servicios médicos
+          </a>
+        </div>
+
+        <!-- Indicadores clínicos -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-borderLight max-w-lg">
+          <div>
+            <p class="font-heading font-bold text-xl text-medicalBlue">+12 años</p>
+            <p class="text-xs text-slateMuted">Experiencia clínica</p>
+          </div>
+          <div>
+            <p class="font-heading font-bold text-xl text-medicalBlue">30–40 min</p>
+            <p class="text-xs text-slateMuted">Consulta sin prisas</p>
+          </div>
+          <div>
+            <p class="font-heading font-bold text-xl text-medicalBlue">Facturación</p>
+            <p class="text-xs text-slateMuted">Y reembolso de seguros</p>
+          </div>
+        </div>
       </div>
 
-      <div class="pt-3 flex items-center gap-6 text-xs text-subtle border-t border-blush">
-        <div><strong class="text-ink text-sm block">+450</strong> Pacientes felices</div>
-        <div><strong class="text-ink text-sm block">4.9 ★</strong> Calificación local</div>
-        <div><strong class="text-ink text-sm block">Meses sin intereses</strong> Disponible</div>
+      <!-- Imagen clínica limpia -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl overflow-hidden border border-borderLight shadow-md bg-clinicalBg aspect-[4/4.3]">
+          <img 
+            src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=900&q=80" 
+            alt="Médico especialista en consulta" 
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-xl border border-borderLight shadow-sm">
+            <p class="font-heading font-semibold text-sm text-slateDark">Dr. Alejandro Mendoza</p>
+            <p class="text-xs text-slateMuted">Medicina Interna y Atención Preventiva</p>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="relative">
-      <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-blush shadow-md">
+  <!-- 2. SERVICIOS Y MOTIVOS DE CONSULTA -->
+  <section id="especialidades" class="py-20 px-6 max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div class="space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-medicalTeal">Áreas de Atención</span>
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slateDark">Servicios Médicos Principales</h2>
+      </div>
+      <p class="text-sm text-slateMuted max-w-md">
+        Selecciona el servicio que necesitas para consultar disponibilidad y costo directamente por WhatsApp.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Tarjeta 1 -->
+      <div class="bg-white p-6 rounded-2xl border border-borderLight hover:border-medicalBlue/40 transition shadow-sm flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-clinicalBg text-medicalBlue flex items-center justify-center font-heading font-bold">
+            01
+          </div>
+          <h3 class="font-heading text-lg font-bold text-slateDark">Consulta de Valoración General</h3>
+          <p class="text-sm text-slateMuted leading-relaxed">
+            Revisión clínica completa, historia médica, toma de signos vitales, diagnóstico oportuno y plan de tratamiento personalizado.
+          </p>
+          <ul class="text-xs text-slateMuted space-y-1.5 pt-2 border-t border-borderLight">
+            <li>• Duración aproximada: 40 minutos</li>
+            <li>• Incluye receta digital y seguimiento</li>
+          </ul>
+        </div>
+        <button onclick="agendarWhatsApp('Hola, me interesa agendar una Consulta de Valoración General.')"
+                class="w-full py-2.5 px-4 rounded-lg bg-clinicalBg text-medicalBlue font-semibold text-xs hover:bg-medicalBlue hover:text-white transition">
+          Agendar esta consulta →
+        </button>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="bg-white p-6 rounded-2xl border border-borderLight hover:border-medicalBlue/40 transition shadow-sm flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-clinicalBg text-medicalBlue flex items-center justify-center font-heading font-bold">
+            02
+          </div>
+          <h3 class="font-heading text-lg font-bold text-slateDark">Check-Up Preventivo & Control</h3>
+          <p class="text-sm text-slateMuted leading-relaxed">
+            Evaluación periódica para detección temprana, interpretación de estudios de laboratorio y control metabólico o cardiovascular.
+          </p>
+          <ul class="text-xs text-slateMuted space-y-1.5 pt-2 border-t border-borderLight">
+            <li>• Revisión de análisis clínicos</li>
+            <li>• Plan de prevención a medida</li>
+          </ul>
+        </div>
+        <button onclick="agendarWhatsApp('Hola, quiero información sobre el Check-Up Preventivo.')"
+                class="w-full py-2.5 px-4 rounded-lg bg-clinicalBg text-medicalBlue font-semibold text-xs hover:bg-medicalBlue hover:text-white transition">
+          Agendar esta consulta →
+        </button>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="bg-white p-6 rounded-2xl border border-borderLight hover:border-medicalBlue/40 transition shadow-sm flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-clinicalBg text-medicalBlue flex items-center justify-center font-heading font-bold">
+            03
+          </div>
+          <h3 class="font-heading text-lg font-bold text-slateDark">Valoración Preoperatoria</h3>
+          <p class="text-sm text-slateMuted leading-relaxed">
+            Dictamen médico integral previo a procedimientos quirúrgicos con evaluación de riesgo cardiovascular y recomendaciones clínicas.
+          </p>
+          <ul class="text-xs text-slateMuted space-y-1.5 pt-2 border-t border-borderLight">
+            <li>• Entrega de certificado médico</li>
+            <li>• Atención prioritaria por fecha de cirugía</li>
+          </ul>
+        </div>
+        <button onclick="agendarWhatsApp('Hola, necesito agendar una Valoración Preoperatoria.')"
+                class="w-full py-2.5 px-4 rounded-lg bg-clinicalBg text-medicalBlue font-semibold text-xs hover:bg-medicalBlue hover:text-white transition">
+          Agendar esta consulta →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PERFIL DEL ESPECIALISTA -->
+  <section id="especialista" class="py-20 px-6 bg-clinicalBg border-y border-borderLight">
+    <div class="max-w-5xl mx-auto bg-white p-8 md:p-10 rounded-2xl border border-borderLight shadow-sm grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-4">
         <img 
-          src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80" 
-          alt="Clínica estética y dental" 
-          class="w-full h-full object-cover"
+          src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80" 
+          alt="Dr. Alejandro Mendoza" 
+          class="w-full aspect-square object-cover rounded-xl border border-borderLight"
         />
       </div>
-      <!-- Tarjeta flotante de confianza -->
-      <div class="hidden sm:block absolute -bottom-5 -left-5 bg-white p-4 rounded-2xl shadow-lg border border-blush max-w-[220px]">
-        <p class="text-xs font-semibold text-ink">Primera valoración clara</p>
-        <p class="text-[11px] text-subtle mt-1">Revisamos tu caso paso a paso antes de iniciar cualquier tratamiento.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. SERVICIOS -->
-  <section id="servicios" class="py-20 px-6 bg-blush/50 border-y border-blush">
-    <div class="max-w-5xl mx-auto">
-      <div class="max-w-xl mb-12 space-y-2">
-        <p class="text-xs uppercase tracking-[0.25em] text-roseAccent font-medium">Tratamientos</p>
-        <h2 class="font-display text-3xl md:text-4xl font-normal">Lo que más buscan nuestros pacientes</h2>
-        <p class="text-sm text-subtle">Toca cualquier opción para cotizar directamente por WhatsApp.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <!-- Servicio 1 -->
-        <div class="bg-white p-7 rounded-3xl border border-blush flex flex-col justify-between space-y-6 shadow-sm">
-          <div class="space-y-2.5">
-            <span class="text-xs font-medium text-roseAccent uppercase tracking-wider">Estética Dental</span>
-            <h3 class="font-display text-2xl">Limpieza & Diseño de Sonrisa</h3>
-            <p class="text-xs text-subtle leading-relaxed">
-              Limpieza profunda ultrasónica, diagnóstico digital y armonización estética respetando la forma natural de tus dientes.
-            </p>
-          </div>
-          <button onclick="abrirWhatsApp('Hola, me gustaría cotizar Limpieza y Diseño de Sonrisa.')"
-                  class="w-full py-3 px-4 rounded-full bg-ink text-surface text-xs uppercase tracking-wider hover:bg-roseAccent transition">
-            Cotizar servicio →
-          </button>
-        </div>
-
-        <!-- Servicio 2 -->
-        <div class="bg-white p-7 rounded-3xl border border-blush flex flex-col justify-between space-y-6 shadow-sm">
-          <div class="space-y-2.5">
-            <span class="text-xs font-medium text-roseAccent uppercase tracking-wider">Cuidado Facial</span>
-            <h3 class="font-display text-2xl">Limpieza Facial & Luminosidad</h3>
-            <p class="text-xs text-subtle leading-relaxed">
-              Extracción suave, hidratación profunda y activos calmantes para devolverle frescura y uniformidad a tu piel.
-            </p>
-          </div>
-          <button onclick="abrirWhatsApp('Hola, me gustaría información sobre Limpieza Facial y Luminosidad.')"
-                  class="w-full py-3 px-4 rounded-full bg-ink text-surface text-xs uppercase tracking-wider hover:bg-roseAccent transition">
-            Cotizar servicio →
-          </button>
-        </div>
-
-        <!-- Servicio 3 -->
-        <div class="bg-white p-7 rounded-3xl border border-blush flex flex-col justify-between space-y-6 shadow-sm">
-          <div class="space-y-2.5">
-            <span class="text-xs font-medium text-roseAccent uppercase tracking-wider">Alineación</span>
-            <h3 class="font-display text-2xl">Ortodoncia & Alineadores</h3>
-            <p class="text-xs text-subtle leading-relaxed">
-              Planes adaptados a tu ritmo de vida con seguimiento puntual y opciones discretas.
-            </p>
-          </div>
-          <button onclick="abrirWhatsApp('Hola, quiero información sobre Ortodoncia y Alineadores.')"
-                  class="w-full py-3 px-4 rounded-full bg-ink text-surface text-xs uppercase tracking-wider hover:bg-roseAccent transition">
-            Cotizar servicio →
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. CÓMO FUNCIONA -->
-  <section id="proceso" class="py-20 px-6 max-w-5xl mx-auto">
-    <div class="text-center max-w-lg mx-auto mb-14 space-y-2">
-      <p class="text-xs uppercase tracking-[0.25em] text-roseAccent font-medium">Simple y sin vueltas</p>
-      <h2 class="font-display text-3xl md:text-4xl font-normal">Agendar tu cita toma 2 minutos</h2>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-8 text-center">
-      <div class="space-y-2">
-        <span class="w-10 h-10 rounded-full bg-blush text-roseAccent font-display text-lg inline-flex items-center justify-center">1</span>
-        <h3 class="font-medium text-base">Escríbenos por WhatsApp</h3>
-        <p class="text-xs text-subtle leading-relaxed">Cuéntanos qué te gustaría mejorar o qué molestia tienes.</p>
-      </div>
-      <div class="space-y-2">
-        <span class="w-10 h-10 rounded-full bg-blush text-roseAccent font-display text-lg inline-flex items-center justify-center">2</span>
-        <h3 class="font-medium text-base">Elige día y horario</h3>
-        <p class="text-xs text-subtle leading-relaxed">Te confirmamos disponibilidad real sin quedarte esperando horas.</p>
-      </div>
-      <div class="space-y-2">
-        <span class="w-10 h-10 rounded-full bg-blush text-roseAccent font-display text-lg inline-flex items-center justify-center">3</span>
-        <h3 class="font-medium text-base">Recibe tu plan claro</h3>
-        <p class="text-xs text-subtle leading-relaxed">Te explicamos opciones, tiempos y costos con total honestidad.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. TESTIMONIOS -->
-  <section id="testimonios" class="py-16 px-6 bg-blush/40 border-y border-blush">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
-      <div class="bg-white p-7 rounded-3xl border border-blush space-y-3">
-        <p class="text-sm text-ink leading-relaxed">
-          “Me daba muchísimo miedo ir al dentista y aquí me trataron con una paciencia increíble. Desde el primer día me dijeron cuánto costaba todo.”
+      <div class="md:col-span-8 space-y-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-medicalTeal">Sobre el Especialista</span>
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slateDark">Dr. Alejandro Mendoza Ríos</h2>
+        <p class="text-sm font-medium text-medicalBlue">Médico Cirujano · Especialista en Medicina Interna</p>
+        <p class="text-sm text-slateMuted leading-relaxed">
+          Egresado con mención honorífica, enfocado en ofrecer medicina basada en evidencia con un trato cercano, ético y comprensible para cada paciente y su familia.
         </p>
-        <p class="text-xs font-medium text-subtle">— Daniela R. · Limpieza y resina estética</p>
+
+        <div class="grid sm:grid-cols-2 gap-3 pt-2 text-xs text-slateDark">
+          <div class="p-3 rounded-lg bg-clinicalBg border border-borderLight">
+            <strong>Formación:</strong> Universidad Autónoma · Hospital General
+          </div>
+          <div class="p-3 rounded-lg bg-clinicalBg border border-borderLight">
+            <strong>Certificación:</strong> Consejo Mexicano de Medicina Interna
+          </div>
+        </div>
       </div>
-      <div class="bg-white p-7 rounded-3xl border border-blush space-y-3">
-        <p class="text-sm text-ink leading-relaxed">
-          “La clínica está impecable, súper puntual y el trato es muy humano. Mi piel quedó súper fresca sin verse exagerada.”
+    </div>
+  </section>
+
+  <!-- 4. PREGUNTAS FRECUENTES -->
+  <section id="preguntas" class="py-20 px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-12 space-y-2">
+      <span class="text-xs font-semibold uppercase tracking-wider text-medicalTeal">Información para Pacientes</span>
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slateDark">Preguntas Frecuentes</h2>
+    </div>
+
+    <div class="space-y-4">
+      <div class="p-5 rounded-xl border border-borderLight bg-white">
+        <h3 class="font-heading font-semibold text-sm text-slateDark">¿Qué debo llevar a mi primera consulta?</h3>
+        <p class="text-xs text-slateMuted mt-1.5 leading-relaxed">
+          Si cuentas con estudios de laboratorio recientes, recetas anteriores o lista de medicamentos actuales, tráelos contigo para una valoración más completa.
         </p>
-        <p class="text-xs font-medium text-subtle">— Valeria M. · Facial hidratante</p>
+      </div>
+      <div class="p-5 rounded-xl border border-borderLight bg-white">
+        <h3 class="font-heading font-semibold text-sm text-slateDark">¿Aceptan pagos con tarjeta y emiten factura?</h3>
+        <p class="text-xs text-slateMuted mt-1.5 leading-relaxed">
+          Sí, aceptamos efectivo, transferencia y tarjetas de crédito/débito. Emitimos factura fiscal para trámites de seguro de gastos médicos.
+        </p>
+      </div>
+      <div class="p-5 rounded-xl border border-borderLight bg-white">
+        <h3 class="font-heading font-semibold text-sm text-slateDark">¿Es necesario agendar cita previamente?</h3>
+        <p class="text-xs text-slateMuted mt-1.5 leading-relaxed">
+          Trabajamos bajo agenda para respetar tu tiempo y evitar salas de espera saturadas. Puedes reservar tu horario en menos de 2 minutos por WhatsApp.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- 5. UBICACIÓN Y CIERRE -->
-  <section id="ubicacion" class="py-20 px-6 max-w-4xl mx-auto text-center space-y-6">
-    <p class="text-xs uppercase tracking-[0.25em] text-roseAccent font-medium">Visítanos</p>
-    <h2 class="font-display text-3xl md:text-5xl font-normal">¿Listo para dar el primer paso?</h2>
-    <p class="text-sm text-subtle max-w-md mx-auto">
-      Blvd. Luis Donaldo Colosio · Lunes a Sábado de 9:00 a 19:00 hrs · Aguascalientes, Ags.
-    </p>
+  <!-- 5. UBICACIÓN Y CONTACTO DIRECTO -->
+  <section id="ubicacion" class="py-16 px-6 bg-medicalBlue text-white">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-4">
+        <span class="text-xs uppercase tracking-widest text-white/75">Ubicación del Consultorio</span>
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold">Agenda tu cita hoy mismo</h2>
+        <p class="text-sm text-white/85 leading-relaxed">
+          Torre Médica San Ángel, Consultorio 402<br/>
+          Av. Universidad 1020, Aguascalientes, Ags.<br/>
+          Estacionamiento y acceso para silla de ruedas disponibles.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button onclick="agendarWhatsApp('¡Hola! Quiero agendar una consulta en Torre Médica San Ángel.')"
+                  class="py-3 px-6 rounded-lg bg-medicalTeal text-white text-sm font-semibold hover:bg-white hover:text-medicalBlue transition">
+            Reservar por WhatsApp
+          </button>
+          <a href="https://maps.google.com/?q=Aguascalientes" target="_blank" rel="noopener"
+             class="py-3 px-6 rounded-lg border border-white/30 text-sm font-medium hover:bg-white/10 transition">
+            Ver en Google Maps ↗
+          </a>
+        </div>
+      </div>
 
-    <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
-      <button onclick="abrirWhatsApp('¡Hola! Quiero apartar una cita esta semana.')"
-              class="py-4 px-8 rounded-full bg-roseAccent text-white text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition">
-        Escribir por WhatsApp
-      </button>
-      <a href="https://maps.google.com/?q=Aguascalientes" target="_blank" rel="noopener"
-         class="py-4 px-8 rounded-full border border-ink/25 text-xs font-medium uppercase tracking-wider hover:border-ink transition">
-        Ver ubicación en mapa ↗
-      </a>
+      <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/15 space-y-3 text-sm">
+        <h3 class="font-heading font-semibold text-base">Horarios de Consulta</h3>
+        <div class="flex justify-between border-b border-white/15 pb-2 text-white/85">
+          <span>Lunes a Viernes</span>
+          <span>09:00 – 14:00 y 16:00 – 20:00</span>
+        </div>
+        <div class="flex justify-between border-b border-white/15 pb-2 text-white/85">
+          <span>Sábados</span>
+          <span>09:00 – 14:00 hrs</span>
+        </div>
+        <div class="flex justify-between text-white/75">
+          <span>Domingos</span>
+          <span>Previa cita especial</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer class="py-8 px-6 text-center text-xs text-subtle border-t border-blush">
-    <p>Landing page demostrativa diseñada por <strong class="text-ink">Clic Creativo</strong></p>
+  <!-- FOOTER -->
+  <footer class="py-6 px-6 text-center text-xs text-slateMuted bg-white border-t border-borderLight">
+    <p>Sitio web demostrativo para sector médico desarrollado por <strong class="text-slateDark">Clic Creativo</strong></p>
   </footer>
 
   <script>
-    function abrirWhatsApp(mensaje) {
-      // Cambia este número por tu WhatsApp real de ventas/pruebas
+    function agendarWhatsApp(mensaje) {
       const telefono = "524498945431";
       window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, "_blank");
     }
